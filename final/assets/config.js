@@ -27,11 +27,11 @@ var config = {
             label: 'context',
             alignment: 'full',
             title: 'Background',
-            description: ['On September 19, 1985, an 8.2-magnitude earthquake devastated Mexico City, destroying hundreds of buildings and killing thousands.' 
+            description: ['On September 19, 1985, an 8.2-magnitude earthquake devastated Mexico City, destroying hundreds of buildings and killing thousands. ' 
                 + '\n\n' +
-                "Thirty two years later, on September 19, 2017, residents gathered to participate in a city-wide earthquake drill. Just hours later, the city was struck by another major earthquake." + 
+                "Thirty two years later, on September 19, 2017, residents gathered to participate in a city-wide earthquake drill. Just hours later, the city was struck by another major earthquake. " + 
                 '\n\n' + 
-                "The 2017 Puebla earthquake exposed gaps in Mexico City's efforts to enforce the seismic building regulations written after 1985." +
+                "The 2017 Puebla earthquake exposed gaps in Mexico City's efforts to enforce the seismic building regulations written after 1985. " +
                 "In its aftermath, the city reaffirmed its commitment to strengthening infrastructure. While necessary, is structural integrity the only feature of a resilient city?" 
             ],
             location: {
@@ -48,8 +48,8 @@ var config = {
             title: '',
             image: '', // Optional local path, e.g. ./images/context.jpg
             imageAlt: '', // Describe the image when you add one.
-            description: "While building damage maps illustrate the physical impact of an earthquake, they give little insight into the spaces and networks that enable recovery." +
-            "Perhaps an important aspect of building a 'resilient' city is understanding how disasters reshape the way in which urban spaces function and communities connect.", 
+            description: "While building damage maps illustrate the physical impact of an earthquake, they give little insight into the spaces and networks that enable recovery. " +
+            "Perhaps an important aspect of building a 'resilient' city is understanding how disasters reshape the ways in which urban spaces function and communities engage. ", 
             location: {
                 center: [-99.1596, 19.4119], // [longitude, latitude]
                 zoom: 13.7,
