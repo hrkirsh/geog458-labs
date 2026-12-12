@@ -9,7 +9,7 @@ var config = {
     title: 'The Second City',
     subtitle: '',
     byline: 'Hannah Kirshbaum · GEOG 458',
-    footer: 'Add your sources, image credits, and author information here.',
+    footer: 'Sources: CDMX Open Data Portal, CDMX Open Data Soft',
     legend: {
         damaged:   { label: 'Damaged buildings',   shape: 'square', color: '#9A9999', size: 10 },
         collapsed: { label: 'Collapsed buildings', shape: 'square', color: '#727272', size: 14 },
@@ -57,7 +57,11 @@ var config = {
                 bearing: 0
             },
             mapAnimation: 'easeTo', // flyTo, easeTo, or jumpTo (Step 2)
-            onChapterEnter: [{layer: 'open-spaces', opacity: 0}], // Optional existing-layer opacity changes (Step 2)
+            onChapterEnter: [{layer: 'open-spaces', opacity: 0}, 
+                {layer: 'gvt_acopios', opacity: 0}, 
+                {layer: 'non_gvt_acopios', opacity: 0}, 
+                {layer: 'deficit', opacity:0}
+            ], // Optional existing-layer opacity changes (Step 2)
             onChapterExit: [], 
             legend: ['damaged', 'collapsed']
         },
@@ -78,7 +82,11 @@ var config = {
                 bearing: 0
             },
             mapAnimation: 'flyTo',
-            onChapterEnter: [{layer: 'open-spaces', opacity: 1, duration: 2000}],
+            onChapterEnter: [{layer: 'open-spaces', opacity: 1, duration: 2000}, 
+                {layer: 'gvt_acopios', opacity: 0}, 
+                {layer: 'non_gvt_acopios', opacity: 0}, 
+                {layer: 'deficit', opacity: 0}
+            ],
             onChapterExit: [], 
             legend: ['damaged', 'collapsed', 'spaces']
         },
@@ -102,7 +110,9 @@ var config = {
             },
             mapAnimation: 'flyTo',
             onChapterEnter: [{layer: 'non_gvt_acopios', opacity: 1, duration: 2000}, 
-                {layer: 'gvt_acopios', opacity: 1, duration: 2000}
+                {layer: 'gvt_acopios', opacity: 1, duration: 2000}, 
+                {layer: 'deficit', opacity: 0}, 
+                {layer: 'open-spaces', opacity: 1, duration: 2000}
             ],
             onChapterExit: [], 
             legend: ['damaged', 'collapsed', 'spaces', 'gvt', 'nongvt']
@@ -116,12 +126,35 @@ var config = {
             imageAlt: '',
             description: "Access to public space varies considerably across Mexico City. " + 
             "Neighborhoods with fewer public spaces may have fewer opportunities for refuge and recovery, " +
-            "regardless of their location within established seismic-risk zones. " + 
-            "Ultimately, the built environment must not just enable communities to withstand the impacts of the most probable events " +
-            ", but also remain resillient in the face of the least expected ones.", 
+            "regardless of their location within established seismic-risk zones. ",
             location: {
                 center: [-99.1332, 19.4326],
                 zoom: 9,
+                pitch: 0,
+                bearing: 0
+            },
+            mapAnimation: 'easeTo',
+            onChapterEnter: [{layer: 'gvt_acopios', opacity: 0}, 
+                {layer: 'non_gvt_acopios', opacity: 0}, 
+                {layer: 'open-spaces', opacity: 0}, 
+                {layer: 'deficit', opacity:1}],
+            onChapterExit: [], 
+            legend: ['deficit']
+        },
+
+        {
+            id: 'ch5',
+            label: 'ch5',
+            alignment: 'left',
+            title: '',
+            image: '../data/damage_map.png',
+            imageAlt: '',
+            description: "Many of these areas, such as the Southeast portion of Mexico City, fall outside of the typical earthquake damage zones. " +
+            "A damage map or risk model may frame public space investment as unnecessary in these areas. However, we see that the built environment must not just enable communities" +
+            " to withstand the impacts of the most probable events, but also remain resillient in the face of the least expected ones.", 
+            location: {
+                center: [-99.37104, 19.38880],
+                zoom: 9.5,
                 pitch: 0,
                 bearing: 0
             },
